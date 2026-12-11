@@ -131,7 +131,7 @@
     const fd=new FormData(form), email=fd.get('email'), password=fd.get('password'), signup=state.authMode==='signup';
     const error=document.getElementById('auth-error'); error.textContent=''; state.authMessage='';
     try {
-      const endpoint=signup ? `/auth/v1/signup?redirect_to=${encodeURIComponent(window.location.origin)}` : '/auth/v1/token?grant_type=password';
+      const endpoint=signup ? `/auth/v1/signup?redirect_to=${encodeURIComponent(config.authRedirectUrl || window.location.origin)}` : '/auth/v1/token?grant_type=password';
       const payload=signup ? {email,password,data:{full_name:fd.get('name')}} : {email,password};
       const result=await api(endpoint,{method:'POST',body:JSON.stringify(payload)});
       if(!result.access_token){error.textContent='Check your inbox to confirm your email. Open the link on this website, then sign in.';return;}
