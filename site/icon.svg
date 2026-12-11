@@ -1,1 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="#214f43"/><path d="M18 22h28M18 32h20M18 42h13" stroke="#f4f5e9" stroke-width="5" stroke-linecap="round"/><circle cx="46" cy="42" r="8" fill="#d9efb2"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#102B43"/>
+      <stop offset="100%" stop-color="#071525"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38E0AD"/>
+      <stop offset="100%" stop-color="#08A982"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFD978"/>
+      <stop offset="100%" stop-color="#E9A82F"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="8" y="8" width="496" height="496" rx="105" fill="none" stroke="#29465B" stroke-width="4"/>
+  <path d="M135 117 Q135 102 153 102 H341 Q365 102 365 126 V365 Q365 380 348 380 H153 Q135 380 135 362 Z" fill="url(#green)"/>
+  <path d="M157 128 H326 Q341 128 341 144 V350 H157 Q149 350 149 338 V141 Q149 128 157 128Z" fill="#F4F4E9"/>
+  <path d="M149 128 V350" stroke="#087D67" stroke-width="12" stroke-linecap="round"/>
+  <g stroke="#B7C9C3" stroke-width="8" stroke-linecap="round">
+    <path d="M181 175 H294"/><path d="M181 215 H294"/><path d="M181 255 H258"/>
+  </g>
+  <g fill="#17B88D"><circle cx="181" cy="305" r="7"/><rect x="199" y="299" width="91" height="12" rx="6"/></g>
+  <circle cx="354" cy="354" r="77" fill="#071525"/>
+  <circle cx="354" cy="354" r="62" fill="url(#gold)"/>
+  <circle cx="354" cy="354" r="49" fill="none" stroke="#C88921" stroke-width="5"/>
+  <path d="M373 326 Q364 314 348 320 Q330 326 337 343 Q341 353 362 359 Q383 365 375 382 Q366 397 342 389 M355 306 V402" fill="none" stroke="#80551C" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="386" cy="133" r="12" fill="#FFD978"/>
+</svg>
