@@ -1,0 +1,11 @@
+{
+  "name": "Gareeb Khata — Loan Tracker",
+  "short_name": "Gareeb Khata",
+  "description": "Track money lent, borrowed, and repaid.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f8f5",
+  "theme_color": "#f7f8f5",
+  "orientation": "portrait",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

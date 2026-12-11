@@ -1,0 +1,17 @@
+.netlify/
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+Desktop.ini
+/app.js
+/config.js
+/icon.svg
+/index.html
+/manifest.webmanifest
+/styles.css
+/sw.js
