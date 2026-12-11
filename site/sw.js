@@ -1,5 +1,5 @@
-const CACHE = 'gareeb-khata-v3';
-const FILES = ['./', './index.html', './styles.css?v=3', './app.js?v=3', './config.js?v=3', './manifest.webmanifest', './icon.svg'];
+const CACHE = 'gareeb-khata-v4';
+const FILES = ['./', './index.html', './styles.css?v=4', './app.js?v=4', './config.js?v=4', './manifest.webmanifest', './icon.svg'];
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(CACHE);
   await cache.addAll(FILES);

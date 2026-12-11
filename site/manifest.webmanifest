@@ -4,8 +4,8 @@
   "description": "Track money lent, borrowed, and repaid.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f7f8f5",
-  "theme_color": "#f7f8f5",
+  "background_color": "#F3F6F3",
+  "theme_color": "#F3F6F3",
   "orientation": "portrait",
   "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
 }
