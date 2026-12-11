@@ -17,3 +17,4 @@ body{background:var(--page-bg);color:var(--text)}
 :root[data-theme="dark"] .notice.good{background:#20382f;color:#a3d5b5}
 :root[data-theme="dark"] .empty strong{color:var(--text)}
 @media print{body{background:#fff!important;color:#111!important}.sidebar,.mobile-nav,.topline,.report-actions,.report-filters,.row-action,.button,.toast{display:none!important}main{padding:0!important;max-width:none!important}.shell{display:block}.panel,.stat,.table-wrap{background:#fff!important;border:1px solid #bbb!important;color:#111!important;break-inside:avoid}.table-wrap{overflow:visible!important}.table{min-width:0!important}.table th,.table td{color:#111!important;border-color:#ddd!important}.positive,.stat.receive .stat-value{color:#1456bd!important}.cards{break-inside:avoid}}
+@media(max-width:850px){.mobile-nav{bottom:90px}main{padding-bottom:185px}}
