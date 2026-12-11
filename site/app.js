@@ -185,5 +185,72 @@
     else if(!configured){state.demo=true;const data=demoData();state.contacts=data.contacts;state.loans=data.loans;render();}
     else {state.authMode='login';render();}
   }
+  // User-facing enhancements
+  function renderOverview() {
+    const people = personSummary(state.loans);
+    const selected = state.dashboardPerson || 'all';
+    const selectedName = selected === 'all' ? null : (state.contacts.find(c => c.id === selected)?.name || selected);
+    const filtered = selectedName ? state.loans.filter(l => l.person_name === selectedName || l.contact_id === selected) : state.loans;
+    const t = totals(filtered), max = Math.max(t.receive, t.pay, 1);
+    const recent = [...filtered].sort((a,b)=>(b.loan_date||'').localeCompare(a.loan_date||'')).slice(0,5);
+    const options = people.map(p => '<option value="' + escapeHtml(p.name) + '" ' + (selected === p.name ? 'selected' : '') + '>' + escapeHtml(p.name) + '</option>').join('');
+    const graph = '<section class="panel balance-panel"><div class="section-head" style="margin:0 0 18px"><div><h3>Outstanding balances</h3><p>' + (selectedName ? 'Balances with ' + escapeHtml(selectedName) : 'Your total money to receive and repay') + '</p></div><select id="dashboard-person" aria-label="Filter balance graph by person"><option value="all" ' + (selected === 'all' ? 'selected' : '') + '>All people</option>' + options + '</select></div><div class="balance-row"><span>To receive</span><strong class="positive">' + money(t.receive) + '</strong></div><div class="balance-track"><div class="balance-fill receive" style="width:' + (t.receive/max*100) + '%"></div></div><div class="balance-row"><span>To give</span><strong class="negative">' + money(t.pay) + '</strong></div><div class="balance-track"><div class="balance-fill pay" style="width:' + (t.pay/max*100) + '%"></div></div></section>';
+    const rows = personSummary(filtered);
+    return renderStats() + graph + '<div class="section-head"><h2>Recent activity</h2><button class="row-action" data-page="loans">See all loans →</button></div>' + renderLoanTable(recent) + '<div class="section-head"><h2>By person</h2><button class="row-action" data-page="reports">View report →</button></div>' + (rows.length ? '<div class="table-wrap"><table class="table"><thead><tr><th>Person</th><th>Owed to you</th><th>You owe</th><th>Open records</th></tr></thead><tbody>' + rows.slice(0,5).map(p=>'<tr><td><div class="person-cell"><span class="person-dot">'+initials(p.name)+'</span>'+escapeHtml(p.name)+'</div></td><td class="amount positive">'+money(p.give)+'</td><td class="amount negative">'+money(p.owe)+'</td><td>'+p.count+'</td></tr>').join('') + '</tbody></table></div>' : empty('No people yet','Add a person when you record a loan.'));
+  }
+  const originalRenderContacts = renderContacts;
+  renderContacts = function() {
+    const markup = originalRenderContacts();
+    const links = state.contacts.map(c => {
+      const balance = totals(state.loans.filter(l => l.contact_id === c.id || l.person_name === c.name)).receive;
+      if (!c.phone || !balance) return '';
+      let phone = String(c.phone).replace(/\D/g, '');
+      if (phone.startsWith('0')) phone = '92' + phone.slice(1);
+      const message = 'Salam ' + c.name + ', a friendly reminder that ' + money(balance) + ' is still due to me. Please let me know when you can repay. Thank you.';
+      return '<a class="button reminder-link" href="https://wa.me/' + phone + '?text=' + encodeURIComponent(message) + '" target="_blank" rel="noopener">Remind ' + escapeHtml(c.name) + ' on WhatsApp</a>';
+    }).filter(Boolean).join('');
+    return markup + (links ? '<section class="panel reminder-panel"><h3>Payment reminders</h3><p>Review and send a reminder in WhatsApp.</p><div class="reminder-links">' + links + '</div></section>' : '');
+  };
+  const originalRenderReports = renderReports;
+  renderReports = function() {
+    return originalRenderReports().replace('<div class="filters" style="margin:22px 0">', '<div class="section-head report-actions"><h2>Export report</h2><button class="button primary" data-action="download-pdf">Download PDF</button><button class="button" data-action="export-report">Download CSV</button></div><div class="filters report-filters" style="margin:22px 0">');
+  };
+  const originalRenderModal = renderModal;
+  renderModal = function() {
+    if (modal?.type !== 'settings') return originalRenderModal();
+    return '<div class="overlay" data-action="close-overlay"><section class="modal settings-modal"><div class="modal-head"><h2>Settings</h2><button class="close" data-action="close-modal">×</button></div><div class="notice ' + (configured?'good':'') + '">' + (configured?'Supabase is configured. Your records sync to your account.':'Supabase is not set up yet. You can use demo mode now and connect your project later.') + '</div><div class="theme-setting"><div><strong>Appearance</strong><p>Choose a comfortable display theme.</p></div><button class="button" data-action="toggle-theme">' + (document.documentElement.dataset.theme === 'dark' ? 'Use light theme' : 'Use dark theme') + '</button></div>' + (isSupabase() ? '<div class="section-head"><h2>Change password</h2></div><form class="form" id="password-form"><div class="field"><label>New password</label><input type="password" name="password" minlength="8" autocomplete="new-password" required placeholder="At least 8 characters"></div><div class="field"><label>Confirm new password</label><input type="password" name="confirmPassword" minlength="8" autocomplete="new-password" required placeholder="Enter it again"></div><div class="form-error" id="password-error"></div><button class="button primary" type="submit">Update password</button></form>' : '<p class="muted">Sign in to your account to change its password.</p>') + '<p class="install-note">On mobile, use your browser menu and choose “Add to Home Screen” or “Install app”. On desktop, choose “Install” in Chrome or Edge.</p><div class="settings-actions">' + (state.demo&&configured?'<button class="button primary" data-action="sync-login">Sign in to sync</button>':'') + (isSupabase()?'<button class="button danger" data-action="signout">Sign out</button>':'') + '<button class="button" data-action="close-modal">Done</button></div></section></div>';
+  };
+  const savedTheme = localStorage.getItem('gk-theme') || 'light';
+  document.documentElement.dataset.theme = savedTheme;
+  function updateThemeColor() {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = document.documentElement.dataset.theme === 'dark' ? '#101820' : '#f7f8f5';
+  }
+  updateThemeColor();
+  document.addEventListener('click', event => {
+    const button = event.target.closest('[data-action]');
+    if (!button) return;
+    if (button.dataset.action === 'toggle-theme') {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem('gk-theme', next);
+      updateThemeColor(); render();
+    }
+    if (button.dataset.action === 'download-pdf') window.print();
+  });
+  document.addEventListener('change', event => {
+    if (event.target.id === 'dashboard-person') { state.dashboardPerson = event.target.value; render(); }
+  });
+  document.addEventListener('submit', async event => {
+    if (event.target.id !== 'password-form') return;
+    event.preventDefault();
+    const form = event.target, fd = new FormData(form), password = String(fd.get('password') || '');
+    const error = document.getElementById('password-error');
+    if (password !== fd.get('confirmPassword')) { error.textContent = 'The passwords do not match.'; return; }
+    try {
+      await api('/auth/v1/user', { method: 'PUT', body: JSON.stringify({ password }) });
+      form.reset(); error.textContent = ''; showToast('Password updated');
+    } catch (e) { error.textContent = e.message; }
+  });
   startApp();
 })();
